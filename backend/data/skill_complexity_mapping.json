@@ -1,0 +1,315 @@
+{
+  "Python": {
+    "base_hours": 40,
+    "complexity": "medium",
+    "prerequisites": [],
+    "category": "programming"
+  },
+  "JavaScript": {
+    "base_hours": 35,
+    "complexity": "medium",
+    "prerequisites": ["HTML/CSS"],
+    "category": "programming"
+  },
+  "Java": {
+    "base_hours": 50,
+    "complexity": "high",
+    "prerequisites": [],
+    "category": "programming"
+  },
+  "C++": {
+    "base_hours": 60,
+    "complexity": "high",
+    "prerequisites": [],
+    "category": "programming"
+  },
+  "TypeScript": {
+    "base_hours": 20,
+    "complexity": "low",
+    "prerequisites": ["JavaScript"],
+    "category": "programming"
+  },
+  "Go": {
+    "base_hours": 30,
+    "complexity": "medium",
+    "prerequisites": [],
+    "category": "programming"
+  },
+  "Rust": {
+    "base_hours": 50,
+    "complexity": "high",
+    "prerequisites": [],
+    "category": "programming"
+  },
+  "C#": {
+    "base_hours": 45,
+    "complexity": "medium",
+    "prerequisites": [],
+    "category": "programming"
+  },
+  "PHP": {
+    "base_hours": 30,
+    "complexity": "medium",
+    "prerequisites": ["HTML/CSS"],
+    "category": "programming"
+  },
+  "Ruby": {
+    "base_hours": 35,
+    "complexity": "medium",
+    "prerequisites": [],
+    "category": "programming"
+  },
+  "React": {
+    "base_hours": 30,
+    "complexity": "medium",
+    "prerequisites": ["JavaScript", "HTML/CSS"],
+    "category": "web_development"
+  },
+  "Node.js": {
+    "base_hours": 25,
+    "complexity": "medium",
+    "prerequisites": ["JavaScript"],
+    "category": "web_development"
+  },
+  "Angular": {
+    "base_hours": 35,
+    "complexity": "medium",
+    "prerequisites": ["JavaScript", "TypeScript", "HTML/CSS"],
+    "category": "web_development"
+  },
+  "Vue.js": {
+    "base_hours": 25,
+    "complexity": "medium",
+    "prerequisites": ["JavaScript", "HTML/CSS"],
+    "category": "web_development"
+  },
+  "Django": {
+    "base_hours": 30,
+    "complexity": "medium",
+    "prerequisites": ["Python"],
+    "category": "web_development"
+  },
+  "Flask": {
+    "base_hours": 20,
+    "complexity": "low",
+    "prerequisites": ["Python"],
+    "category": "web_development"
+  },
+  "Spring Boot": {
+    "base_hours": 40,
+    "complexity": "high",
+    "prerequisites": ["Java"],
+    "category": "web_development"
+  },
+  "Express.js": {
+    "base_hours": 15,
+    "complexity": "low",
+    "prerequisites": ["Node.js", "JavaScript"],
+    "category": "web_development"
+  },
+  "Next.js": {
+    "base_hours": 20,
+    "complexity": "medium",
+    "prerequisites": ["React", "JavaScript"],
+    "category": "web_development"
+  },
+  "HTML/CSS": {
+    "base_hours": 15,
+    "complexity": "low",
+    "prerequisites": [],
+    "category": "web_development"
+  },
+  "SQL": {
+    "base_hours": 20,
+    "complexity": "low",
+    "prerequisites": [],
+    "category": "database"
+  },
+  "MongoDB": {
+    "base_hours": 15,
+    "complexity": "low",
+    "prerequisites": [],
+    "category": "database"
+  },
+  "PostgreSQL": {
+    "base_hours": 25,
+    "complexity": "medium",
+    "prerequisites": ["SQL"],
+    "category": "database"
+  },
+  "MySQL": {
+    "base_hours": 20,
+    "complexity": "low",
+    "prerequisites": ["SQL"],
+    "category": "database"
+  },
+  "Redis": {
+    "base_hours": 10,
+    "complexity": "low",
+    "prerequisites": [],
+    "category": "database"
+  },
+  "Elasticsearch": {
+    "base_hours": 25,
+    "complexity": "medium",
+    "prerequisites": [],
+    "category": "database"
+  },
+  "Docker": {
+    "base_hours": 15,
+    "complexity": "low",
+    "prerequisites": ["Linux"],
+    "category": "devops"
+  },
+  "Kubernetes": {
+    "base_hours": 40,
+    "complexity": "high",
+    "prerequisites": ["Docker", "Linux"],
+    "category": "devops"
+  },
+  "AWS": {
+    "base_hours": 50,
+    "complexity": "high",
+    "prerequisites": [],
+    "category": "cloud"
+  },
+  "Azure": {
+    "base_hours": 50,
+    "complexity": "high",
+    "prerequisites": [],
+    "category": "cloud"
+  },
+  "GCP": {
+    "base_hours": 50,
+    "complexity": "high",
+    "prerequisites": [],
+    "category": "cloud"
+  },
+  "CI/CD": {
+    "base_hours": 20,
+    "complexity": "medium",
+    "prerequisites": ["Git"],
+    "category": "devops"
+  },
+  "Terraform": {
+    "base_hours": 25,
+    "complexity": "medium",
+    "prerequisites": [],
+    "category": "devops"
+  },
+  "Ansible": {
+    "base_hours": 25,
+    "complexity": "medium",
+    "prerequisites": ["Linux"],
+    "category": "devops"
+  },
+  "Machine Learning": {
+    "base_hours": 80,
+    "complexity": "high",
+    "prerequisites": ["Python", "Statistics"],
+    "category": "data_science"
+  },
+  "Deep Learning": {
+    "base_hours": 100,
+    "complexity": "high",
+    "prerequisites": ["Machine Learning", "Python"],
+    "category": "data_science"
+  },
+  "NLP": {
+    "base_hours": 60,
+    "complexity": "high",
+    "prerequisites": ["Python", "Machine Learning"],
+    "category": "data_science"
+  },
+  "Computer Vision": {
+    "base_hours": 60,
+    "complexity": "high",
+    "prerequisites": ["Python", "Machine Learning"],
+    "category": "data_science"
+  },
+  "TensorFlow": {
+    "base_hours": 40,
+    "complexity": "medium",
+    "prerequisites": ["Python", "Machine Learning"],
+    "category": "data_science"
+  },
+  "PyTorch": {
+    "base_hours": 40,
+    "complexity": "medium",
+    "prerequisites": ["Python", "Machine Learning"],
+    "category": "data_science"
+  },
+  "Pandas": {
+    "base_hours": 20,
+    "complexity": "low",
+    "prerequisites": ["Python"],
+    "category": "data_science"
+  },
+  "NumPy": {
+    "base_hours": 15,
+    "complexity": "low",
+    "prerequisites": ["Python"],
+    "category": "data_science"
+  },
+  "Scikit-learn": {
+    "base_hours": 25,
+    "complexity": "medium",
+    "prerequisites": ["Python", "NumPy"],
+    "category": "data_science"
+  },
+  "React Native": {
+    "base_hours": 35,
+    "complexity": "medium",
+    "prerequisites": ["React", "JavaScript"],
+    "category": "mobile"
+  },
+  "Flutter": {
+    "base_hours": 40,
+    "complexity": "medium",
+    "prerequisites": [],
+    "category": "mobile"
+  },
+  "Android Development": {
+    "base_hours": 50,
+    "complexity": "high",
+    "prerequisites": ["Java"],
+    "category": "mobile"
+  },
+  "iOS Development": {
+    "base_hours": 50,
+    "complexity": "high",
+    "prerequisites": [],
+    "category": "mobile"
+  },
+  "Git": {
+    "base_hours": 10,
+    "complexity": "low",
+    "prerequisites": [],
+    "category": "tools"
+  },
+  "Linux": {
+    "base_hours": 30,
+    "complexity": "medium",
+    "prerequisites": [],
+    "category": "tools"
+  },
+  "REST API": {
+    "base_hours": 15,
+    "complexity": "low",
+    "prerequisites": [],
+    "category": "web_development"
+  },
+  "GraphQL": {
+    "base_hours": 20,
+    "complexity": "medium",
+    "prerequisites": ["REST API"],
+    "category": "web_development"
+  },
+  "Microservices": {
+    "base_hours": 35,
+    "complexity": "high",
+    "prerequisites": ["REST API"],
+    "category": "architecture"
+  }
+}
+

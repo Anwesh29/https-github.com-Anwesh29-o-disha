@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ student.first_name }} {{ student.last_name }} - Resume</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0.75in;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            font-size: 11pt;
+            line-height: 1.4;
+            color: #333;
+        }
+
+        .container {
+            max-width: 100%;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2c3e50;
+        }
+
+        .name {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .contact-info {
+            font-size: 10pt;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .contact-info span {
+            margin: 0 10px;
+        }
+
+        /* Section Headers */
+        h2 {
+            font-size: 13pt;
+            font-weight: bold;
+            color: #2c3e50;
+            text-transform: uppercase;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            padding-bottom: 3px;
+            border-bottom: 1px solid #2c3e50;
+        }
+
+        /* Summary */
+        .summary {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* Education */
+        .education-item {
+            margin-bottom: 10px;
+        }
+
+        .degree {
+            font-weight: bold;
+            font-size: 11pt;
+        }
+
+        .college {
+            font-size: 10pt;
+            color: #555;
+        }
+
+        .education-details {
+            font-size: 10pt;
+            color: #666;
+            margin-top: 2px;
+        }
+
+        /* Skills */
+        .skills-category {
+            margin-bottom: 8px;
+        }
+
+        .skills-category-title {
+            font-weight: bold;
+            font-size: 10.5pt;
+            margin-bottom: 3px;
+        }
+
+        .skills-list {
+            font-size: 10pt;
+            line-height: 1.3;
+        }
+
+        /* Projects */
+        .project-item {
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 3px;
+        }
+
+        .project-title {
+            font-weight: bold;
+            font-size: 11pt;
+        }
+
+        .project-date {
+            font-size: 10pt;
+            color: #666;
+        }
+
+        .project-tech {
+            font-size: 10pt;
+            color: #555;
+            font-style: italic;
+            margin-bottom: 3px;
+        }
+
+        .project-description {
+            font-size: 10pt;
+            text-align: justify;
+        }
+
+        /* Certifications */
+        .certification-item {
+            margin-bottom: 6px;
+        }
+
+        .cert-name {
+            font-weight: bold;
+            font-size: 10.5pt;
+        }
+
+        .cert-details {
+            font-size: 10pt;
+            color: #666;
+        }
+
+        /* Bullet points */
+        ul {
+            margin-left: 20px;
+            margin-top: 3px;
+        }
+
+        li {
+            margin-bottom: 4px;
+            font-size: 10pt;
+        }
+
+        /* Links */
+        a {
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        /* Utility */
+        .no-break {
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="name">{{ student.first_name }} {{ student.last_name }}</div>
+            <div class="contact-info">
+                {% if student.email %}<span>{{ student.email }}</span>{% endif %}
+                {% if student.phone %}<span>•</span><span>{{ student.phone }}</span>{% endif %}
+                {% if student.location %}<span>•</span><span>{{ student.location }}</span>{% endif %}
+            </div>
+            <div class="contact-info">
+                {% if student.linkedin_url %}<span><a href="{{ student.linkedin_url }}">LinkedIn</a></span>{% endif %}
+                {% if student.github_url %}{% if student.linkedin_url %}<span>•</span>{% endif %}<span><a href="{{ student.github_url }}">GitHub</a></span>{% endif %}
+            </div>
+        </div>
+
+        <!-- Professional Summary -->
+        {% if student.summary %}
+        <div class="no-break">
+            <h2>Professional Summary</h2>
+            <div class="summary">
+                {{ student.summary }}
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Education -->
+        {% if student.education %}
+        <div class="no-break">
+            <h2>Education</h2>
+            <div class="education-item">
+                <div class="degree">{{ student.education.degree }}</div>
+                <div class="college">{{ student.education.college }}</div>
+                <div class="education-details">
+                    {% if student.education.cgpa %}CGPA: {{ "%.2f"|format(student.education.cgpa) }}/10.0{% endif %}
+                    {% if student.education.graduation_year %} | Expected Graduation: {{ student.education.graduation_year }}{% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Skills -->
+        {% if student.skills %}
+        <div class="no-break">
+            <h2>Technical Skills</h2>
+            {% for category, skills in student.skills.items() %}
+            {% if category != 'other' and skills|length > 0 %}
+            <div class="skills-category">
+                <div class="skills-category-title">{{ category.replace('_', ' ').title() }}:</div>
+                <div class="skills-list">
+                    {% for skill in skills[:8] %}{{ skill.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Projects (Experience) -->
+        {% if student.projects and student.projects|length > 0 %}
+        <div>
+            <h2>Projects</h2>
+            {% for project in student.projects %}
+            <div class="project-item no-break">
+                <div class="project-header">
+                    <div class="project-title">{{ project.title }}</div>
+                    <div class="project-date">{{ project.start_date }} - {{ project.end_date }}</div>
+                </div>
+                {% if project.technologies %}
+                <div class="project-tech">Technologies: {{ project.technologies }}</div>
+                {% endif %}
+                <div class="project-description">{{ project.description }}</div>
+                {% if project.github_url or project.live_url %}
+                <div class="project-description">
+                    {% if project.github_url %}<a href="{{ project.github_url }}">GitHub</a>{% endif %}
+                    {% if project.github_url and project.live_url %} | {% endif %}
+                    {% if project.live_url %}<a href="{{ project.live_url }}">Live Demo</a>{% endif %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Certifications -->
+        {% if student.certifications and student.certifications|length > 0 %}
+        <div class="no-break">
+            <h2>Certifications</h2>
+            {% for cert in student.certifications %}
+            <div class="certification-item">
+                <div class="cert-name">{{ cert.name }}</div>
+                <div class="cert-details">
+                    {% if cert.issuer %}{{ cert.issuer }}{% endif %}
+                    {% if cert.date %} | {{ cert.date }}{% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
+

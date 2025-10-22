@@ -1,0 +1,428 @@
+[
+  {
+    "id": "web-todo-app",
+    "title": "Todo List Application",
+    "description": "Build a full-featured todo list app with CRUD operations, user authentication, and data persistence",
+    "skills_required": ["React", "Node.js", "MongoDB", "Express.js"],
+    "difficulty": "beginner",
+    "estimated_hours": 20,
+    "learning_outcomes": [
+      "Implement CRUD operations",
+      "Handle user authentication",
+      "Work with REST APIs",
+      "Manage application state"
+    ],
+    "example_features": [
+      "Add, edit, delete tasks",
+      "Mark tasks as complete",
+      "Filter tasks by status",
+      "User login and registration"
+    ]
+  },
+  {
+    "id": "blog-platform",
+    "title": "Personal Blog Platform",
+    "description": "Create a blog platform with post management, comments, and user profiles",
+    "skills_required": ["React", "Node.js", "PostgreSQL", "Express.js"],
+    "difficulty": "intermediate",
+    "estimated_hours": 40,
+    "learning_outcomes": [
+      "Design relational database schema",
+      "Implement user authentication and authorization",
+      "Build RESTful API endpoints",
+      "Create responsive UI components"
+    ],
+    "example_features": [
+      "Create and publish blog posts",
+      "Rich text editor",
+      "Comment system",
+      "User profiles and avatars",
+      "Search functionality"
+    ]
+  },
+  {
+    "id": "ecommerce-store",
+    "title": "E-commerce Store",
+    "description": "Build a full-stack e-commerce application with product catalog, shopping cart, and payment integration",
+    "skills_required": ["React", "Node.js", "PostgreSQL", "Express.js", "REST API"],
+    "difficulty": "advanced",
+    "estimated_hours": 80,
+    "learning_outcomes": [
+      "Implement complex state management",
+      "Integrate payment gateway",
+      "Design scalable database architecture",
+      "Handle file uploads and image processing"
+    ],
+    "example_features": [
+      "Product catalog with categories",
+      "Shopping cart and checkout",
+      "Payment integration (Stripe/Razorpay)",
+      "Order management",
+      "Admin dashboard"
+    ]
+  },
+  {
+    "id": "realtime-chat",
+    "title": "Real-time Chat Application",
+    "description": "Create a real-time chat app with WebSocket support, user presence, and message history",
+    "skills_required": ["React", "Node.js", "Redis", "WebSockets"],
+    "difficulty": "intermediate",
+    "estimated_hours": 30,
+    "learning_outcomes": [
+      "Implement real-time communication",
+      "Work with WebSockets",
+      "Use Redis for caching",
+      "Handle concurrent connections"
+    ],
+    "example_features": [
+      "One-on-one messaging",
+      "Group chats",
+      "User presence indicators",
+      "Message notifications",
+      "Typing indicators"
+    ]
+  },
+  {
+    "id": "social-dashboard",
+    "title": "Social Media Dashboard",
+    "description": "Build a dashboard to manage and analyze social media accounts with data visualization",
+    "skills_required": ["React", "Node.js", "PostgreSQL", "REST API"],
+    "difficulty": "intermediate",
+    "estimated_hours": 35,
+    "learning_outcomes": [
+      "Integrate third-party APIs",
+      "Implement data visualization",
+      "Handle OAuth authentication",
+      "Process and analyze data"
+    ],
+    "example_features": [
+      "Connect multiple social accounts",
+      "Schedule posts",
+      "Analytics and insights",
+      "Engagement metrics",
+      "Content calendar"
+    ]
+  },
+  {
+    "id": "ml-sentiment-analysis",
+    "title": "Sentiment Analysis Tool",
+    "description": "Create a web application that analyzes sentiment of text using NLP and machine learning",
+    "skills_required": ["Python", "Flask", "Machine Learning", "NLP", "React"],
+    "difficulty": "intermediate",
+    "estimated_hours": 30,
+    "learning_outcomes": [
+      "Train ML models for text classification",
+      "Implement NLP preprocessing",
+      "Deploy ML model as web service",
+      "Create interactive data visualizations"
+    ],
+    "example_features": [
+      "Text sentiment classification",
+      "Emotion detection",
+      "Batch analysis",
+      "Visualization of results",
+      "Model performance metrics"
+    ]
+  },
+  {
+    "id": "ml-recommendation-system",
+    "title": "Movie Recommendation System",
+    "description": "Build a recommendation system using collaborative filtering and content-based approaches",
+    "skills_required": ["Python", "Machine Learning", "Pandas", "Flask"],
+    "difficulty": "advanced",
+    "estimated_hours": 40,
+    "learning_outcomes": [
+      "Implement collaborative filtering",
+      "Build content-based recommendations",
+      "Handle large datasets",
+      "Evaluate recommendation quality"
+    ],
+    "example_features": [
+      "User-based recommendations",
+      "Item-based recommendations",
+      "Hybrid recommendation approach",
+      "Rating prediction",
+      "Similar items finder"
+    ]
+  },
+  {
+    "id": "ml-customer-segmentation",
+    "title": "Customer Segmentation Analysis",
+    "description": "Analyze customer data to identify segments using clustering algorithms",
+    "skills_required": ["Python", "Machine Learning", "Pandas", "Scikit-learn"],
+    "difficulty": "intermediate",
+    "estimated_hours": 25,
+    "learning_outcomes": [
+      "Apply clustering algorithms",
+      "Perform exploratory data analysis",
+      "Visualize clustering results",
+      "Interpret business insights"
+    ],
+    "example_features": [
+      "K-means clustering",
+      "Customer profiling",
+      "Segment visualization",
+      "Feature importance analysis",
+      "Business recommendations"
+    ]
+  },
+  {
+    "id": "devops-microservices",
+    "title": "Dockerized Microservices Application",
+    "description": "Deploy a microservices architecture using Docker and Docker Compose",
+    "skills_required": ["Docker", "Node.js", "PostgreSQL", "Redis"],
+    "difficulty": "intermediate",
+    "estimated_hours": 30,
+    "learning_outcomes": [
+      "Containerize applications",
+      "Orchestrate multi-container apps",
+      "Implement service communication",
+      "Set up development environments"
+    ],
+    "example_features": [
+      "Multiple microservices",
+      "Service discovery",
+      "API gateway",
+      "Database per service",
+      "Docker Compose orchestration"
+    ]
+  },
+  {
+    "id": "devops-cicd-pipeline",
+    "title": "CI/CD Pipeline",
+    "description": "Set up automated testing and deployment pipeline using GitHub Actions and Docker",
+    "skills_required": ["CI/CD", "Docker", "Git", "Linux"],
+    "difficulty": "intermediate",
+    "estimated_hours": 25,
+    "learning_outcomes": [
+      "Configure CI/CD workflows",
+      "Automate testing and deployment",
+      "Implement build pipelines",
+      "Set up deployment environments"
+    ],
+    "example_features": [
+      "Automated testing",
+      "Build and push Docker images",
+      "Deploy to cloud provider",
+      "Environment configuration",
+      "Rollback mechanism"
+    ]
+  },
+  {
+    "id": "mobile-weather-app",
+    "title": "Weather Forecast App",
+    "description": "Build a mobile app that displays weather forecasts using external APIs",
+    "skills_required": ["React Native", "REST API"],
+    "difficulty": "beginner",
+    "estimated_hours": 20,
+    "learning_outcomes": [
+      "Build mobile UI components",
+      "Integrate external APIs",
+      "Handle location services",
+      "Implement data caching"
+    ],
+    "example_features": [
+      "Current weather display",
+      "7-day forecast",
+      "Location detection",
+      "Multiple city support",
+      "Weather alerts"
+    ]
+  },
+  {
+    "id": "mobile-task-manager",
+    "title": "Task Management App",
+    "description": "Create a cross-platform task manager with offline support and cloud sync",
+    "skills_required": ["Flutter", "Firebase"],
+    "difficulty": "intermediate",
+    "estimated_hours": 35,
+    "learning_outcomes": [
+      "Build cross-platform mobile apps",
+      "Implement local storage",
+      "Set up cloud synchronization",
+      "Handle offline functionality"
+    ],
+    "example_features": [
+      "Create and manage tasks",
+      "Set reminders",
+      "Offline support",
+      "Cloud backup",
+      "Cross-device sync"
+    ]
+  },
+  {
+    "id": "fullstack-project-management",
+    "title": "Project Management Tool",
+    "description": "Build a comprehensive project management application with team collaboration features",
+    "skills_required": ["React", "Node.js", "PostgreSQL", "WebSockets", "Redux"],
+    "difficulty": "advanced",
+    "estimated_hours": 60,
+    "learning_outcomes": [
+      "Implement complex state management",
+      "Build real-time collaboration features",
+      "Design role-based access control",
+      "Create interactive dashboards"
+    ],
+    "example_features": [
+      "Project and task management",
+      "Team collaboration",
+      "Real-time updates",
+      "Gantt charts",
+      "Time tracking",
+      "File attachments"
+    ]
+  },
+  {
+    "id": "fullstack-lms",
+    "title": "Learning Management System",
+    "description": "Create a platform for online courses with video streaming, assessments, and progress tracking",
+    "skills_required": ["Next.js", "FastAPI", "PostgreSQL", "AWS"],
+    "difficulty": "advanced",
+    "estimated_hours": 80,
+    "learning_outcomes": [
+      "Implement video streaming",
+      "Build assessment system",
+      "Track user progress",
+      "Handle file storage with S3",
+      "Implement payment processing"
+    ],
+    "example_features": [
+      "Course catalog",
+      "Video lessons",
+      "Quizzes and assignments",
+      "Progress tracking",
+      "Certificates",
+      "Discussion forums"
+    ]
+  },
+  {
+    "id": "data-viz-dashboard",
+    "title": "Analytics Dashboard",
+    "description": "Build an interactive data visualization dashboard with charts and reports",
+    "skills_required": ["React", "Python", "Pandas", "REST API"],
+    "difficulty": "intermediate",
+    "estimated_hours": 30,
+    "learning_outcomes": [
+      "Create data visualizations",
+      "Process and analyze data",
+      "Build RESTful APIs",
+      "Implement filtering and drill-down"
+    ],
+    "example_features": [
+      "Multiple chart types",
+      "Interactive filters",
+      "Export to PDF/Excel",
+      "Real-time data updates",
+      "Custom date ranges"
+    ]
+  },
+  {
+    "id": "iot-smart-home",
+    "title": "Smart Home Dashboard",
+    "description": "Create a dashboard to monitor and control IoT devices in a smart home setup",
+    "skills_required": ["React", "Node.js", "MQTT", "MongoDB"],
+    "difficulty": "intermediate",
+    "estimated_hours": 35,
+    "learning_outcomes": [
+      "Work with IoT protocols",
+      "Implement real-time monitoring",
+      "Control devices remotely",
+      "Store sensor data"
+    ],
+    "example_features": [
+      "Device status monitoring",
+      "Remote control",
+      "Automation rules",
+      "Historical data visualization",
+      "Notifications and alerts"
+    ]
+  },
+  {
+    "id": "api-rest-microservice",
+    "title": "REST API Microservice",
+    "description": "Build a scalable REST API with authentication, rate limiting, and documentation",
+    "skills_required": ["Node.js", "Express.js", "PostgreSQL", "Redis"],
+    "difficulty": "intermediate",
+    "estimated_hours": 30,
+    "learning_outcomes": [
+      "Design RESTful APIs",
+      "Implement authentication and authorization",
+      "Add rate limiting",
+      "Write API documentation",
+      "Handle errors gracefully"
+    ],
+    "example_features": [
+      "CRUD endpoints",
+      "JWT authentication",
+      "Rate limiting",
+      "API documentation (Swagger)",
+      "Request validation",
+      "Error handling"
+    ]
+  },
+  {
+    "id": "ml-image-classifier",
+    "title": "Image Classification App",
+    "description": "Build a web app that classifies images using deep learning models",
+    "skills_required": ["Python", "Deep Learning", "TensorFlow", "Flask"],
+    "difficulty": "advanced",
+    "estimated_hours": 40,
+    "learning_outcomes": [
+      "Train CNN models",
+      "Implement transfer learning",
+      "Deploy ML models",
+      "Handle image preprocessing"
+    ],
+    "example_features": [
+      "Upload and classify images",
+      "Model confidence scores",
+      "Multiple model support",
+      "Batch processing",
+      "Result visualization"
+    ]
+  },
+  {
+    "id": "blockchain-dapp",
+    "title": "Decentralized Application (DApp)",
+    "description": "Create a simple DApp using blockchain technology and smart contracts",
+    "skills_required": ["JavaScript", "Solidity", "Web3.js", "React"],
+    "difficulty": "advanced",
+    "estimated_hours": 50,
+    "learning_outcomes": [
+      "Write smart contracts",
+      "Deploy to blockchain",
+      "Integrate with Web3",
+      "Handle cryptocurrency transactions"
+    ],
+    "example_features": [
+      "Smart contract deployment",
+      "Wallet integration",
+      "Transaction handling",
+      "Event listeners",
+      "User interface"
+    ]
+  },
+  {
+    "id": "game-dev-2d",
+    "title": "2D Game Development",
+    "description": "Create a simple 2D game with game mechanics, scoring, and levels",
+    "skills_required": ["JavaScript", "HTML/CSS", "Canvas API"],
+    "difficulty": "intermediate",
+    "estimated_hours": 35,
+    "learning_outcomes": [
+      "Implement game loop",
+      "Handle user input",
+      "Implement collision detection",
+      "Create game states",
+      "Add sound effects"
+    ],
+    "example_features": [
+      "Player movement",
+      "Obstacles and enemies",
+      "Scoring system",
+      "Multiple levels",
+      "Sound and music"
+    ]
+  }
+]
+

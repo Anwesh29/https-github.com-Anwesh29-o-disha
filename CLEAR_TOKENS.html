@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Authentication Tokens</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #c82333;
+        }
+        .success {
+            background: #28a745;
+        }
+        .success:hover {
+            background: #218838;
+        }
+        .info {
+            background: #17a2b8;
+        }
+        .info:hover {
+            background: #138496;
+        }
+        .output {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Fix 403 Forbidden Error</h1>
+        
+        <div class="warning">
+            <strong>⚠️ Important:</strong> Make sure you have restarted the backend server before clearing tokens!
+        </div>
+
+        <h2>Step 1: Clear All Tokens</h2>
+        <p>Click this button to remove all authentication tokens from your browser:</p>
+        <button onclick="clearTokens()">Clear All Tokens</button>
+        
+        <h2>Step 2: Check Current Token</h2>
+        <p>See what's in your current JWT token (if any):</p>
+        <button class="info" onclick="checkToken()">Check JWT Token</button>
+        
+        <h2>Step 3: Go to Login</h2>
+        <p>After clearing tokens, go to the login page:</p>
+        <button class="success" onclick="goToLogin()">Go to Login Page</button>
+
+        <div id="output" class="output" style="display:none;"></div>
+    </div>
+
+    <script>
+        function log(message) {
+            const output = document.getElementById('output');
+            output.style.display = 'block';
+            output.textContent += message + '\n';
+        }
+
+        function clearLog() {
+            const output = document.getElementById('output');
+            output.textContent = '';
+        }
+
+        function clearTokens() {
+            clearLog();
+            log('🗑️ Clearing all tokens...\n');
+            
+            try {
+                // Clear access token
+                const token = localStorage.getItem('token');
+                if (token) {
+                    log('✅ Found access token: ' + token.substring(0, 30) + '...');
+                    localStorage.removeItem('token');
+                    log('✅ Removed access token');
+                } else {
+                    log('ℹ️  No access token found');
+                }
+                
+                // Clear refresh token
+                const refreshToken = localStorage.getItem('refresh_token');
+                if (refreshToken) {
+                    log('✅ Found refresh token');
+                    localStorage.removeItem('refresh_token');
+                    log('✅ Removed refresh token');
+                } else {
+                    log('ℹ️  No refresh token found');
+                }
+                
+                // Clear session storage
+                sessionStorage.clear();
+                log('✅ Cleared session storage');
+                
+                log('\n✨ All tokens cleared successfully!');
+                log('👉 Now click "Go to Login Page" to login again');
+                
+            } catch (error) {
+                log('❌ Error clearing tokens: ' + error.message);
+            }
+        }
+
+        function checkToken() {
+            clearLog();
+            log('🔍 Checking current JWT token...\n');
+            
+            const token = localStorage.getItem('token');
+            if (!token) {
+                log('❌ No token found in localStorage');
+                return;
+            }
+            
+            try {
+                // Decode JWT token (it's base64 encoded)
+                const parts = token.split('.');
+                if (parts.length !== 3) {
+                    log('❌ Invalid token format');
+                    return;
+                }
+                
+                const payload = JSON.parse(atob(parts[1]));
+                
+                log('✅ Token found and decoded!\n');
+                log('Token Payload:');
+                log('  User ID: ' + payload.sub);
+                log('  User Type: ' + payload.user_type);
+                log('  Token Type: ' + payload.type);
+                log('  Issued At: ' + new Date(payload.iat * 1000).toLocaleString());
+                log('  Expires At: ' + new Date(payload.exp * 1000).toLocaleString());
+                
+                // Check if expired
+                const now = Date.now() / 1000;
+                if (payload.exp < now) {
+                    log('\n⚠️  TOKEN IS EXPIRED!');
+                    log('👉 You need to clear tokens and login again');
+                } else {
+                    log('\n✅ Token is still valid');
+                    const minutesLeft = Math.floor((payload.exp - now) / 60);
+                    log('   Expires in: ' + minutesLeft + ' minutes');
+                }
+                
+                log('\n📋 Full Payload:');
+                log(JSON.stringify(payload, null, 2));
+                
+            } catch (error) {
+                log('❌ Error decoding token: ' + error.message);
+            }
+        }
+
+        function goToLogin() {
+            log('🔄 Redirecting to login page...');
+            setTimeout(() => {
+                window.location.href = 'http://localhost:3000/login';
+            }, 500);
+        }
+
+        // Auto-check token on load
+        window.onload = function() {
+            const token = localStorage.getItem('token');
+            if (token) {
+                log('ℹ️  Found existing token. Click "Check JWT Token" to see details.\n');
+            } else {
+                log('ℹ️  No token found. You can proceed to login.\n');
+            }
+        };
+    </script>
+</body>
+</html>
+

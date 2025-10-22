@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ college_name }} - At-Risk Students Intervention Plan</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0.75in;
+        }
+        
+        body {
+            font-family: Arial, Calibri, sans-serif;
+            font-size: 11pt;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #dc2626;
+            padding-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #991b1b;
+            font-size: 24pt;
+            margin-bottom: 5px;
+        }
+        
+        .header h2 {
+            color: #64748b;
+            font-size: 14pt;
+            font-weight: normal;
+            margin-top: 0;
+        }
+        
+        .report-date {
+            text-align: right;
+            color: #64748b;
+            font-size: 10pt;
+            margin-bottom: 20px;
+        }
+        
+        .alert-box {
+            background-color: #fee2e2;
+            border-left: 5px solid #dc2626;
+            padding: 15px;
+            margin-bottom: 30px;
+            border-radius: 6px;
+        }
+        
+        .alert-box h3 {
+            color: #991b1b;
+            margin-top: 0;
+        }
+        
+        .summary-boxes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .summary-box {
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .critical {
+            background-color: #fee2e2;
+            border: 2px solid #dc2626;
+        }
+        
+        .high {
+            background-color: #fed7aa;
+            border: 2px solid #ea580c;
+        }
+        
+        .medium {
+            background-color: #fef3c7;
+            border: 2px solid #d97706;
+        }
+        
+        .risk-count {
+            font-size: 28pt;
+            font-weight: bold;
+        }
+        
+        .risk-label {
+            font-size: 10pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        
+        .section h3 {
+            color: #991b1b;
+            border-bottom: 2px solid #dc2626;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 10pt;
+        }
+        
+        th {
+            background-color: #dc2626;
+            color: white;
+            padding: 10px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 9pt;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .badge-critical {
+            background-color: #dc2626;
+        }
+        
+        .badge-high {
+            background-color: #ea580c;
+        }
+        
+        .badge-medium {
+            background-color: #d97706;
+        }
+        
+        .intervention-card {
+            background-color: #f0fdf4;
+            border-left: 4px solid: #10b981;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+        }
+        
+        .intervention-card h4 {
+            color: #065f46;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .intervention-meta {
+            font-size: 9pt;
+            color: #64748b;
+            margin-top: 8px;
+        }
+        
+        .action-plan {
+            background-color: #eff6ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .action-plan h3 {
+            color: #1e40af;
+            border-bottom: 2px solid #2563eb;
+        }
+        
+        .action-items {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .action-items li {
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: white;
+            border-left: 4px solid #2563eb;
+            border-radius: 4px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 9pt;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ college_name }}</h1>
+        <h2>At-Risk Students Intervention Plan</h2>
+    </div>
+    
+    <div class="report-date">
+        Report Date: {{ report_date }}<br>
+        Generated: {{ generated_at }}
+    </div>
+    
+    <div class="alert-box">
+        <h3>⚠️ Attention Required</h3>
+        <p><strong>{{ total_at_risk }} students</strong> have been identified as at-risk for placement based on ML prediction models. 
+        Immediate intervention is recommended for critical and high-risk students.</p>
+    </div>
+    
+    <div class="summary-boxes">
+        <div class="summary-box critical">
+            <div class="risk-count" style="color: #991b1b;">{{ students_by_risk.critical|length }}</div>
+            <div class="risk-label" style="color: #991b1b;">Critical Risk</div>
+            <div style="font-size: 8pt; margin-top: 5px;">Probability <30%</div>
+        </div>
+        <div class="summary-box high">
+            <div class="risk-count" style="color: #9a3412;">{{ students_by_risk.high|length }}</div>
+            <div class="risk-label" style="color: #9a3412;">High Risk</div>
+            <div style="font-size: 8pt; margin-top: 5px;">Probability 30-40%</div>
+        </div>
+        <div class="summary-box medium">
+            <div class="risk-count" style="color: #92400e;">{{ students_by_risk.medium|length }}</div>
+            <div class="risk-label" style="color: #92400e;">Medium Risk</div>
+            <div style="font-size: 8pt; margin-top: 5px;">Probability 40-50%</div>
+        </div>
+    </div>
+    
+    {% if students_by_risk.critical %}
+    <div class="section">
+        <h3>🚨 Critical Risk Students (Immediate Action Required)</h3>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Branch</th>
+                <th>Year</th>
+                <th>CGPA</th>
+                <th>CRS</th>
+                <th>Probability</th>
+            </tr>
+            {% for student in students_by_risk.critical %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.branch }}</td>
+                <td>{{ student.year }}</td>
+                <td>{{ student.cgpa }}</td>
+                <td>{{ student.career_readiness_score }}</td>
+                <td><span class="badge badge-critical">{{ (student.placement_probability * 100) | round(1) }}%</span></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+    
+    {% if students_by_risk.high %}
+    <div class="section">
+        <h3>⚠️ High Risk Students</h3>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Branch</th>
+                <th>Year</th>
+                <th>CGPA</th>
+                <th>CRS</th>
+                <th>Probability</th>
+            </tr>
+            {% for student in students_by_risk.high %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.branch }}</td>
+                <td>{{ student.year }}</td>
+                <td>{{ student.cgpa }}</td>
+                <td>{{ student.career_readiness_score }}</td>
+                <td><span class="badge badge-high">{{ (student.placement_probability * 100) | round(1) }}%</span></td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+    
+    <div class="section">
+        <h3>Recommended Interventions</h3>
+        {% for intervention in interventions[:5] %}
+        <div class="intervention-card">
+            <h4>{{ intervention.title }}</h4>
+            <p>{{ intervention.description }}</p>
+            <div class="intervention-meta">
+                <strong>Target:</strong> {{ intervention.target_students }} students | 
+                <strong>Duration:</strong> {{ intervention.duration }} | 
+                <strong>Priority:</strong> {{ intervention.priority | upper }} | 
+                <strong>Impact:</strong> {{ intervention.estimated_impact }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="action-plan">
+        <h3>Action Plan & Timeline</h3>
+        <ul class="action-items">
+            <li><strong>Week 1-2:</strong> Conduct one-on-one counseling sessions with critical risk students</li>
+            <li><strong>Week 2-3:</strong> Launch technical skills bootcamp and resume building workshops</li>
+            <li><strong>Week 4-6:</strong> Implement project building program with industry mentors</li>
+            <li><strong>Ongoing:</strong> Weekly progress tracking and intervention adjustment</li>
+            <li><strong>Month 2:</strong> Re-evaluate placement probability and adjust interventions</li>
+        </ul>
+    </div>
+    
+    <div class="footer">
+        This report was generated by O-Disha Placement Analytics Platform<br>
+        <strong>Confidential:</strong> This report contains sensitive student information
+    </div>
+</body>
+</html>
+

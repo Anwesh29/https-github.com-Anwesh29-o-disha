@@ -1,0 +1,132 @@
+name: Performance Audit
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Run weekly on Monday at 2 AM UTC
+    - cron: '0 2 * * 1'
+
+jobs:
+  lighthouse-audit:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Setup Node.js 18
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+      
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+      
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: backend/requirements.txt
+      
+      - name: Install backend dependencies
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: Start FastAPI backend
+        working-directory: backend
+        run: |
+          uvicorn main:app --host 0.0.0.0 --port 8000 &
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/odisha_test
+          REDIS_URL: redis://localhost:6379/0
+          MONGODB_URL: mongodb://localhost:27017/odisha_test
+          JWT_SECRET_KEY: test-secret-key-for-ci
+          OPENAI_API_KEY: ""
+          AWS_ACCESS_KEY_ID: ""
+          AWS_SECRET_ACCESS_KEY: ""
+          SENDGRID_API_KEY: ""
+      
+      - name: Wait for backend to be ready
+        run: npx wait-on http://localhost:8000/health --timeout 60000
+      
+      - name: Build Next.js app
+        working-directory: frontend
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+          NEXT_PUBLIC_SOCKET_URL: http://localhost:8000
+      
+      - name: Start Next.js server
+        working-directory: frontend
+        run: npm run start &
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8000
+          NEXT_PUBLIC_SOCKET_URL: http://localhost:8000
+      
+      - name: Wait for frontend to be ready
+        run: npx wait-on http://localhost:3000 --timeout 60000
+      
+      - name: Install Lighthouse CI
+        run: npm install -g @lhci/cli
+      
+      - name: Run Lighthouse CI
+        run: lhci autorun --config=lighthouserc.json
+        continue-on-error: true
+      
+      - name: Upload Lighthouse results
+        uses: actions/upload-artifact@v3
+        with:
+          name: lighthouse-results
+          path: .lighthouseci
+          retention-days: 30
+      
+      - name: Comment PR with results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const fs = require('fs');
+            const results = JSON.parse(fs.readFileSync('.lighthouseci/manifest.json', 'utf8'));
+            
+            // Format comment with results
+            let comment = '## 🔍 Lighthouse Performance Audit\n\n';
+            
+            results.forEach(result => {
+              const scores = result.summary;
+              comment += `### ${result.url}\n\n`;
+              comment += `| Category | Score |\n`;
+              comment += `|----------|-------|\n`;
+              comment += `| Performance | ${(scores.performance * 100).toFixed(0)}% |\n`;
+              comment += `| Accessibility | ${(scores.accessibility * 100).toFixed(0)}% |\n`;
+              comment += `| Best Practices | ${(scores['best-practices'] * 100).toFixed(0)}% |\n`;
+              comment += `| SEO | ${(scores.seo * 100).toFixed(0)}% |\n\n`;
+            });
+            
+            comment += '\n[View detailed results in artifacts](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})';
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+      
+      - name: Fail if performance score < 90
+        run: |
+          SCORES=$(cat .lighthouseci/manifest.json | jq -r '.[].summary.performance')
+          for score in $SCORES; do
+            if (( $(echo "$score < 0.9" | bc -l) )); then
+              echo "Performance score $score is below 90%"
+              exit 1
+            fi
+          done
+

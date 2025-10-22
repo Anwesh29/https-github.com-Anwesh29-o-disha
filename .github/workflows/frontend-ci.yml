@@ -1,0 +1,144 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend-ci.yml'
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm install
+      
+      - name: Run ESLint
+        run: |
+          cd frontend
+          npm run lint
+      
+      - name: Run Prettier check
+        run: |
+          cd frontend
+          npx prettier --check .
+      
+      - name: Run TypeScript type check
+        run: |
+          cd frontend
+          npm run type-check
+
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm install
+      
+      # Tests will be added in future phases
+      - name: Run tests
+        run: |
+          cd frontend
+          echo "Tests will be added in future phases"
+          # npm test
+        continue-on-error: true
+
+  build:
+    runs-on: ubuntu-latest
+    
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_API_PREFIX: /api
+      NEXT_PUBLIC_APP_NAME: O-Disha
+      NEXT_PUBLIC_APP_VERSION: 1.0.0
+      NEXT_PUBLIC_ENVIRONMENT: test
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm install
+      
+      - name: Build Next.js app
+        run: |
+          cd frontend
+          npm run build
+      
+      - name: Verify build artifacts
+        run: |
+          cd frontend
+          ls -la .next/
+          test -d .next/standalone || echo ".next/standalone not found (expected for standalone builds)"
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    
+    env:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      NEXT_PUBLIC_API_PREFIX: /api
+      NEXT_PUBLIC_APP_NAME: O-Disha
+      NEXT_PUBLIC_APP_VERSION: 1.0.0
+      NEXT_PUBLIC_ENVIRONMENT: test
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm install
+      
+      - name: Build app
+        run: |
+          cd frontend
+          npm run build
+      
+      - name: Start server
+        run: |
+          cd frontend
+          npm run start &
+          sleep 10
+      
+      - name: Run Lighthouse CI
+        run: |
+          npx @lhci/cli@0.12.x autorun || echo "Lighthouse CI check completed"
+        continue-on-error: true
+

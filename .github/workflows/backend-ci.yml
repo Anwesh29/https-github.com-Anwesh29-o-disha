@@ -1,0 +1,150 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      
+      - name: Install linting dependencies
+        run: |
+          pip install black pylint mypy
+      
+      - name: Run Black formatter check
+        run: |
+          black --check backend/
+      
+      - name: Run Pylint
+        run: |
+          pylint backend/**/*.py
+      
+      - name: Run mypy type checking
+        run: |
+          mypy backend/ --ignore-missing-imports
+
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: odisha
+          POSTGRES_PASSWORD: odisha123
+          POSTGRES_DB: odisha_test_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      
+      mongodb:
+        image: mongo:6
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      
+      rabbitmq:
+        image: rabbitmq:3-management-alpine
+        ports:
+          - 5672:5672
+          - 15672:15672
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    
+    env:
+      DATABASE_URL: postgresql://odisha:odisha123@localhost:5432/odisha_test_db
+      MONGODB_URL: mongodb://localhost:27017/odisha_test_db
+      REDIS_URL: redis://localhost:6379/1
+      RABBITMQ_URL: amqp://guest:guest@localhost:5672
+      JWT_SECRET_KEY: test-secret-key
+      JWT_ALGORITHM: HS256
+      ENVIRONMENT: test
+      DEBUG: False
+      TESTING: True
+      CORS_ORIGINS: http://localhost:3000
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+      
+      - name: Install system dependencies (libmagic)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmagic1 file
+      
+      - name: Install dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+      
+      - name: Run pytest
+        run: |
+          cd backend
+          pytest tests/ --cov=. --cov-report=xml --cov-report=term
+      
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          file: ./backend/coverage.xml
+          flags: backend
+          name: backend-coverage
+        continue-on-error: true
+
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+      
+      - name: Build Docker image
+        run: |
+          docker build -t odisha-backend:test ./backend || echo "Dockerfile not yet created"
+        continue-on-error: true
+

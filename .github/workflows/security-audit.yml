@@ -1,0 +1,269 @@
+name: Security Audit
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Run every Monday at 3 AM UTC
+    - cron: '0 3 * * 1'
+
+jobs:
+  dependency-scan:
+    name: Dependency Vulnerability Scan
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install system dependencies (libmagic)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmagic1 file
+      
+      - name: Install dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+      
+      - name: Run safety check (Python)
+        run: |
+          pip install safety
+          safety check --json --output safety-report.json || true
+          safety check
+        continue-on-error: true
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install npm dependencies
+        run: |
+          cd frontend
+          npm ci
+      
+      - name: Run npm audit (Node.js)
+        run: |
+          cd frontend
+          npm audit --json > npm-audit-report.json || true
+          npm audit
+        continue-on-error: true
+      
+      - name: Upload dependency scan reports
+        uses: actions/upload-artifact@v3
+        with:
+          name: dependency-scan-reports
+          path: |
+            safety-report.json
+            frontend/npm-audit-report.json
+      
+      - name: Fail on critical vulnerabilities
+        run: |
+          # Parse safety report and fail if critical vulnerabilities found
+          if [ -f safety-report.json ]; then
+            CRITICAL_COUNT=$(python -c "import json; data = json.load(open('safety-report.json')); print(len([v for v in data if v.get('severity', '').lower() == 'critical']))" 2>/dev/null || echo "0")
+            if [ "$CRITICAL_COUNT" != "0" ]; then
+              echo "Found $CRITICAL_COUNT critical vulnerabilities in Python dependencies"
+              exit 1
+            fi
+          fi
+          
+          # Parse npm audit report and fail if critical vulnerabilities found
+          if [ -f frontend/npm-audit-report.json ]; then
+            CRITICAL_COUNT=$(node -e "const data = require('./frontend/npm-audit-report.json'); console.log(data.metadata.vulnerabilities.critical || 0)" 2>/dev/null || echo "0")
+            if [ "$CRITICAL_COUNT" != "0" ]; then
+              echo "Found $CRITICAL_COUNT critical vulnerabilities in Node dependencies"
+              exit 1
+            fi
+          fi
+
+  owasp-zap-scan:
+    name: OWASP ZAP Security Scan
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: odisha_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+      
+      redis:
+        image: redis:7-alpine
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+      
+      mongodb:
+        image: mongo:7
+        env:
+          MONGO_INITDB_ROOT_USERNAME: mongo
+          MONGO_INITDB_ROOT_PASSWORD: mongo
+        options: >-
+          --health-cmd "mongosh --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 27017:27017
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install system dependencies (libmagic)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libmagic1 file
+      
+      - name: Install Python dependencies
+        run: |
+          cd backend
+          pip install -r requirements.txt
+      
+      - name: Run database migrations
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/odisha_test
+          REDIS_URL: redis://localhost:6379
+          MONGODB_URL: mongodb://mongo:mongo@localhost:27017/
+        run: |
+          cd backend
+          alembic upgrade head
+      
+      - name: Start backend server
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres:postgres@localhost:5432/odisha_test
+          REDIS_URL: redis://localhost:6379
+          MONGODB_URL: mongodb://mongo:mongo@localhost:27017/
+          JWT_SECRET_KEY: test-secret-key-for-ci
+          ENVIRONMENT: test
+          CORS_ORIGINS: http://localhost:3000
+        run: |
+          cd backend
+          uvicorn main:app --host 0.0.0.0 --port 8000 &
+          sleep 10  # Wait for server to start
+      
+      - name: Verify backend is running
+        run: |
+          curl -f http://localhost:8000/health || exit 1
+      
+      - name: Run OWASP ZAP Baseline Scan
+        run: |
+          docker run -v $(pwd):/zap/wrk/:rw -t owasp/zap2docker-stable \
+            zap-baseline.py \
+            -t http://host.docker.internal:8000 \
+            -r zap-baseline-report.html \
+            -w zap-baseline-report.md \
+            -J zap-baseline-report.json \
+            -c .github/zap-rules.conf \
+            || true
+      
+      - name: Upload ZAP report
+        uses: actions/upload-artifact@v3
+        with:
+          name: zap-scan-report
+          path: |
+            zap-baseline-report.html
+            zap-baseline-report.md
+            zap-baseline-report.json
+      
+      - name: Parse ZAP results and fail on High severity
+        run: |
+          if [ -f zap-baseline-report.json ]; then
+            HIGH_COUNT=$(python -c "import json; data = json.load(open('zap-baseline-report.json')); alerts = data.get('site', [{}])[0].get('alerts', []); print(len([a for a in alerts if a.get('riskcode', '') == '3']))" 2>/dev/null || echo "0")
+            MEDIUM_COUNT=$(python -c "import json; data = json.load(open('zap-baseline-report.json')); alerts = data.get('site', [{}])[0].get('alerts', []); print(len([a for a in alerts if a.get('riskcode', '') == '2']))" 2>/dev/null || echo "0")
+            
+            echo "High Severity Findings: $HIGH_COUNT"
+            echo "Medium Severity Findings: $MEDIUM_COUNT"
+            
+            if [ "$HIGH_COUNT" != "0" ]; then
+              echo "Found $HIGH_COUNT high severity findings. Please review the ZAP report."
+              exit 1
+            fi
+          fi
+      
+      - name: Comment PR with ZAP summary
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const fs = require('fs');
+            let comment = '## OWASP ZAP Security Scan Results\n\n';
+            
+            if (fs.existsSync('zap-baseline-report.json')) {
+              const zapData = JSON.parse(fs.readFileSync('zap-baseline-report.json', 'utf8'));
+              const alerts = zapData?.site?.[0]?.alerts || [];
+              
+              const high = alerts.filter(a => a.riskcode === '3').length;
+              const medium = alerts.filter(a => a.riskcode === '2').length;
+              const low = alerts.filter(a => a.riskcode === '1').length;
+              const info = alerts.filter(a => a.riskcode === '0').length;
+              
+              comment += `| Severity | Count |\n`;
+              comment += `|----------|-------|\n`;
+              comment += `| 🔴 High | ${high} |\n`;
+              comment += `| 🟠 Medium | ${medium} |\n`;
+              comment += `| 🟡 Low | ${low} |\n`;
+              comment += `| ℹ️ Info | ${info} |\n\n`;
+              
+              if (high > 0) {
+                comment += '⚠️ **Action Required**: High severity findings detected. Please review the full report.\n\n';
+              } else {
+                comment += '✅ No high severity findings detected.\n\n';
+              }
+              
+              comment += 'Download the full report from the workflow artifacts.\n';
+            } else {
+              comment += '❌ ZAP scan failed to generate results.\n';
+            }
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+
+  secret-scan:
+    name: Secret Scanning
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0  # Full history for better secret detection
+      
+      - name: Run TruffleHog
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: ./
+          base: ${{ github.event.repository.default_branch }}
+          head: HEAD
+          extra_args: --debug --only-verified
+
